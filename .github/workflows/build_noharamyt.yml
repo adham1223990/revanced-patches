@@ -40,13 +40,19 @@ jobs:
           else
             APKEEP_URL=$(curl -s https://api.github.com/repos/EFForg/apkeep/releases/latest | grep -o 'https://[^"]*apkeep-x86_64-unknown-linux-gnu' | head -n 1)
             curl -sSL -o apkeep "$APKEEP_URL" && chmod +x apkeep
-            ./apkeep -a com.google.android.youtube@20.05.46 -d apk-pure .
+            ./apkeep -a com.google.android.youtube@20.05.46 -d apk-pure -o 'acknowledge_dangers=true,arch=arm64-v8a' . || true
+            if ! ls com.google.android.youtube* >/dev/null 2>&1; then
+              ./apkeep -a com.google.android.youtube@20.05.46 -d apk-pure -o 'acknowledge_dangers=true' .
+            fi
+            ls -la
             if ls *.xapk >/dev/null 2>&1; then
               APKED_URL=$(curl -s https://api.github.com/repos/REAndroid/APKEditor/releases/latest | grep -o 'https://[^"]*APKEditor-[^"]*\.jar' | head -n 1)
               curl -sSL -o APKEditor.jar "$APKED_URL"
-              java -jar APKEditor.jar m -i *.xapk -o youtube.apk
+              XAPK_FILE=$(ls *.xapk | head -n 1)
+              java -jar APKEditor.jar m -i "$XAPK_FILE" -o youtube.apk
             else
-              mv com.google.android.youtube*.apk youtube.apk
+              APK_FILE=$(ls com.google.android.youtube*.apk | head -n 1)
+              mv "$APK_FILE" youtube.apk
             fi
           fi
           ls -lh youtube.apk
