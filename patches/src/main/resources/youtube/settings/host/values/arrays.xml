@@ -574,7 +574,7 @@
         <item>BLOCK</item>
     </string-array>
     <string-array name="revanced_noharam_mode_entries">
-        <item>Local Vocal Isolation (Keep speech only)</item>
+        <item>AI Vocal Isolation (ONNX — Keep speech only)</item>
         <item>Strict Mute on Music (Silence music videos)</item>
         <item>Fast Mode (SponsorBlock only, no wait)</item>
     </string-array>
@@ -592,5 +592,19 @@
         <item>high</item>
         <item>medium</item>
         <item>low</item>
+    </string-array>
+    <string-array name="revanced_noharam_bg_limit_entries">
+        <item>3 videos</item>
+        <item>5 videos (Recommended)</item>
+        <item>10 videos</item>
+        <item>15 videos</item>
+        <item>20 videos</item>
+    </string-array>
+    <string-array name="revanced_noharam_bg_limit_values">
+        <item>3</item>
+        <item>5</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
     </string-array>
 </resources>

@@ -21,3 +21,6 @@
 -dontwarn okhttp3.**
 -dontwarn okio.**
 -dontwarn javax.lang.model.element.Modifier
+
+-keep class ai.onnxruntime.** { *; }
+-dontwarn ai.onnxruntime.**

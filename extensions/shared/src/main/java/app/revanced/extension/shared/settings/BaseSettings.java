@@ -84,4 +84,9 @@ public class BaseSettings {
     public static final StringSetting NOHARAM_SENSITIVITY = new StringSetting("revanced_noharam_sensitivity", "high", false);
     public static final BooleanSetting NOHARAM_FAIL_SAFE = new BooleanSetting("revanced_noharam_fail_safe", TRUE, parent(NOHARAM_ENABLED));
     public static final BooleanSetting NOHARAM_PRELOAD_SHORTS = new BooleanSetting("revanced_noharam_preload_shorts", TRUE, parent(NOHARAM_ENABLED));
+    public static final BooleanSetting NOHARAM_BG_ENABLED = new BooleanSetting("revanced_noharam_bg_enabled", TRUE, parent(NOHARAM_ENABLED));
+    public static final StringSetting NOHARAM_BG_LIMIT = new StringSetting("revanced_noharam_bg_limit", "5", false, parent(NOHARAM_BG_ENABLED));
+    public static final BooleanSetting NOHARAM_BATTERY_GUARD = new BooleanSetting("revanced_noharam_battery_guard", TRUE, parent(NOHARAM_BG_ENABLED));
+    public static final BooleanSetting NOHARAM_VOCAL_BOOST = new BooleanSetting("revanced_noharam_vocal_boost", TRUE, parent(NOHARAM_ENABLED));
+    public static final BooleanSetting NOHARAM_CLEAR_CACHE = new BooleanSetting("revanced_noharam_clear_cache", FALSE, parent(NOHARAM_ENABLED));
 }

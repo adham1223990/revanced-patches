@@ -45,6 +45,7 @@ dependencies {
 
     //noinspection UseTomlInstead
     implementation("com.github.ynab:J2V8:6.2.1-16kb.2@aar")
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.19.2")
 
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     compileOnly(project(":extensions:shared:stub"))

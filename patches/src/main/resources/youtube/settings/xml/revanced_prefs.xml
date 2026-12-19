@@ -7,6 +7,11 @@
         <app.revanced.extension.shared.settings.preference.CustomDialogListPreference android:entries="@array/revanced_noharam_sensitivity_entries" android:title="@string/revanced_noharam_sensitivity_title" android:key="revanced_noharam_sensitivity" android:entryValues="@array/revanced_noharam_sensitivity_values" />
         <SwitchPreference android:title="@string/revanced_noharam_fail_safe_title" android:key="revanced_noharam_fail_safe" android:summaryOn="@string/revanced_noharam_fail_safe_summary_on" android:summaryOff="@string/revanced_noharam_fail_safe_summary_off" />
         <SwitchPreference android:title="@string/revanced_noharam_preload_shorts_title" android:key="revanced_noharam_preload_shorts" android:summaryOn="@string/revanced_noharam_preload_shorts_summary_on" android:summaryOff="@string/revanced_noharam_preload_shorts_summary_off" />
+        <SwitchPreference android:title="@string/revanced_noharam_bg_enabled_title" android:key="revanced_noharam_bg_enabled" android:summaryOn="@string/revanced_noharam_bg_enabled_summary_on" android:summaryOff="@string/revanced_noharam_bg_enabled_summary_off" />
+        <app.revanced.extension.shared.settings.preference.CustomDialogListPreference android:entries="@array/revanced_noharam_bg_limit_entries" android:title="@string/revanced_noharam_bg_limit_title" android:key="revanced_noharam_bg_limit" android:entryValues="@array/revanced_noharam_bg_limit_values" />
+        <SwitchPreference android:title="@string/revanced_noharam_battery_guard_title" android:key="revanced_noharam_battery_guard" android:summaryOn="@string/revanced_noharam_battery_guard_summary_on" android:summaryOff="@string/revanced_noharam_battery_guard_summary_off" />
+        <SwitchPreference android:title="@string/revanced_noharam_vocal_boost_title" android:key="revanced_noharam_vocal_boost" android:summaryOn="@string/revanced_noharam_vocal_boost_summary_on" android:summaryOff="@string/revanced_noharam_vocal_boost_summary_off" />
+        <SwitchPreference android:title="@string/revanced_noharam_clear_cache_title" android:key="revanced_noharam_clear_cache" android:summaryOn="@string/revanced_noharam_clear_cache_summary_on" android:summaryOff="@string/revanced_noharam_clear_cache_summary_off" />
     </PreferenceScreen>
 
 

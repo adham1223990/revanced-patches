@@ -2772,5 +2772,18 @@ Click 'Open' to read the article."</string>
     <string name="revanced_noharam_preload_shorts_title">Zero-Wait Shorts Preload (4-5)</string>
     <string name="revanced_noharam_preload_shorts_summary_on">Pre-isolate upcoming Shorts in background</string>
     <string name="revanced_noharam_preload_shorts_summary_off">Isolate Shorts only when opened</string>
+    <string name="revanced_noharam_bg_enabled_title">Background Pre-Isolation ★ Recommended</string>
+    <string name="revanced_noharam_bg_enabled_summary_on">Isolate queued videos in background and auto-continue when reopened</string>
+    <string name="revanced_noharam_bg_enabled_summary_off">Only isolate while app is open</string>
+    <string name="revanced_noharam_bg_limit_title">Background Videos Limit</string>
+    <string name="revanced_noharam_battery_guard_title">Battery Guard (Pause below 15%)</string>
+    <string name="revanced_noharam_battery_guard_summary_on">Automatically pause background AI when battery is low</string>
+    <string name="revanced_noharam_battery_guard_summary_off">Run background AI regardless of battery level</string>
+    <string name="revanced_noharam_vocal_boost_title">Vocal Clarity Boost</string>
+    <string name="revanced_noharam_vocal_boost_summary_on">Auto-normalize clean speech volume after music removal</string>
+    <string name="revanced_noharam_vocal_boost_summary_off">Keep raw AI output volume</string>
+    <string name="revanced_noharam_clear_cache_title">Clear Isolated Audio Cache</string>
+    <string name="revanced_noharam_clear_cache_summary_on">Clearing cached isolated audio files...</string>
+    <string name="revanced_noharam_clear_cache_summary_off">Tap to free space used by isolated audio files</string>
 </resources>
 

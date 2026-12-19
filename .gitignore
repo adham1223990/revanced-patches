@@ -126,4 +126,5 @@ node_modules/
 ./gradle.properties
 
 # One package is called the same as the Gradle build folder
-!**/src/**/build/
+!**/src/**/build/patches/src/main/resources/youtube/noharam/jniLibs/
+patches/src/main/resources/youtube/noharam/assets/
