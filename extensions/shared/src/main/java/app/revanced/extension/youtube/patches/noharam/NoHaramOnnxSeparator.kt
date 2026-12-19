@@ -73,7 +73,10 @@ internal object NoHaramOnnxSeparator {
                 val cores = Runtime.getRuntime().availableProcessors().coerceAtLeast(2)
                 opts.setIntraOpNumThreads(max(2, min(4, cores / 2)))
                 opts.setInterOpNumThreads(1)
-                opts.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
+                opts.setCPUArenaAllocator(false)
+                opts.setMemoryPatternOptimization(false)
+                opts.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.EXTENDED_OPT)
+                opts.setSymbolicDimensionValue("batch_size", 1L)
 
                 val session = env.createSession(modelFile.absolutePath, opts)
                 val firstEntry = session.inputInfo.entries.firstOrNull()
@@ -163,6 +166,12 @@ internal object NoHaramOnnxSeparator {
                 for (f in 0 until dimF) { val o = f * dimT + t; inputSpec[2 * planeStride + o] = reBuf[f]; inputSpec[3 * planeStride + o] = imBuf[f] }
             }
 
+            for (c in 0 until 4) {
+                for (f in 0 until min(3, dimF)) {
+                    val row = (c * dimF + f) * dimT
+                    for (t in 0 until dimT) inputSpec[row + t] = 0f
+                }
+            }
             val inTensor = OnnxTensor.createTensor(env, FloatBuffer.wrap(inputSpec), shape)
             try {
                 session.run(Collections.singletonMap(inputName, inTensor)).use { res ->

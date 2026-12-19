@@ -89,10 +89,7 @@ object NoHaramEngine {
         isAppInForeground = true
         NoHaramBackgroundService.stopService(activity.applicationContext)
         NoHaramOnboarding.maybeShowPrompt(activity)
-        preloadExecutor.execute {
-            NoHaramOnnxSeparator.ensureLoaded(Utils.getContext() ?: activity.applicationContext)
-            continuePreloadingInForeground()
-        }
+        // Lazy load ONNX only when isolating a video (prevents startup freeze)
     }
 
     @JvmStatic fun onMainActivityStop(activity: Activity) {
@@ -256,7 +253,13 @@ object NoHaramEngine {
                 }
             } catch (ex: Throwable) {
                 Logger.printException({ "NoHaram FG error $videoId" }, ex)
-                if (!BaseSettings.NOHARAM_FAIL_SAFE.get() && videoId == currentVideoId) trackRefs[primaryTrackId]?.get()?.let { try { it.setVolume(1.0f) } catch (_: Exception) {} }
+                if (videoId == currentVideoId) {
+                    val msg = ex.message ?: ex.javaClass.simpleName
+                    mainHandler.post { Utils.showToastShort("NoHaram AI: $msg") }
+                    if (!BaseSettings.NOHARAM_FAIL_SAFE.get()) {
+                        trackRefs[primaryTrackId]?.get()?.let { try { it.setVolume(1.0f) } catch (_: Exception) {} }
+                    }
+                }
             } finally { fgPriorityCount.decrementAndGet(); inProgress.remove(videoId) }
         }
     }
