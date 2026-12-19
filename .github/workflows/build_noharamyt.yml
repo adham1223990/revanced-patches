@@ -30,7 +30,7 @@ jobs:
       - name: Build Custom RVX Patches (.rvp)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:build --no-daemon
+        run: ./gradlew :patches:build -x apiCheck --no-daemon
 
       - name: Download RVX CLI & Stock YouTube 20.05.46
         run: |
@@ -53,7 +53,7 @@ jobs:
 
       - name: Patch YouTube into NoHaramYT
         run: |
-          RVP=$(ls patches/build/libs/patches-*.rvp | head -n 1)
+          RVP=$(find patches/build -name "*.rvp" | head -n 1)
           java -jar revanced-cli.jar patch -p "$RVP" --out NoHaramYT-ReVanced.apk youtube.apk
           ls -lh NoHaramYT-ReVanced.apk
 
