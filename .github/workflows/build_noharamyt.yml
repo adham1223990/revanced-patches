@@ -8,7 +8,7 @@ on:
         required: false
         default: ""
   push:
-    branches: [dev, main]
+    branches: [dev, main, revanced-extended]
 
 jobs:
   build:

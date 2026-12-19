@@ -344,8 +344,7 @@ class StreamingDataRequest private constructor(
                     setUrl(format, url)
                 }
             }
-            app.revanced.extension.youtube.patches.noharam.NoHaramEngine.onStreamingDataFetched(videoId, streamingData)
-return streamingData
+            return streamingData
         }
 
         private fun send(
@@ -513,13 +512,13 @@ return streamingData
                                                         }
 
                                                         lastSpoofedClient = clientType
-                                                        app.revanced.extension.youtube.patches.noharam.NoHaramEngine.onStreamingDataFetched(videoId, streamingData)
-return streamingData
+app.revanced.extension.youtube.patches.noharam.NoHaramEngine.onStreamingDataFetched(videoId, streamingData)
+                                                        return streamingData
                                                     }
                                                 } else {
                                                     lastSpoofedClient = clientType
-                                                    app.revanced.extension.youtube.patches.noharam.NoHaramEngine.onStreamingDataFetched(videoId, streamingData)
-return streamingData
+app.revanced.extension.youtube.patches.noharam.NoHaramEngine.onStreamingDataFetched(videoId, streamingData)
+                                                    return streamingData
                                                 }
                                             } else {
                                                 Logger.printDebug { "Ignore empty streamingData, (clientType: $clientType, videoId: $videoId)" }
