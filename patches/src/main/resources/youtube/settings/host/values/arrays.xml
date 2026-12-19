@@ -573,4 +573,24 @@
         <item>REPLACE</item>
         <item>BLOCK</item>
     </string-array>
+    <string-array name="revanced_noharam_mode_entries">
+        <item>Local Vocal Isolation (Keep speech only)</item>
+        <item>Strict Mute on Music (Silence music videos)</item>
+        <item>Fast Mode (SponsorBlock only, no wait)</item>
+    </string-array>
+    <string-array name="revanced_noharam_mode_values">
+        <item>isolate</item>
+        <item>strict_mute</item>
+        <item>fast</item>
+    </string-array>
+    <string-array name="revanced_noharam_sensitivity_entries">
+        <item>High (Strict)</item>
+        <item>Medium (Balanced)</item>
+        <item>Low</item>
+    </string-array>
+    <string-array name="revanced_noharam_sensitivity_values">
+        <item>high</item>
+        <item>medium</item>
+        <item>low</item>
+    </string-array>
 </resources>

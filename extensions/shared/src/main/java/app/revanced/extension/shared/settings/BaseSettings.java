@@ -78,4 +78,10 @@ public class BaseSettings {
     public static final StringSetting BYPASS_IMAGE_REGION_RESTRICTIONS_DOMAIN = new StringSetting("revanced_bypass_image_region_restrictions_domain", "yt4.ggpht.com", true);
 
     public static final BooleanSetting SANITIZE_SHARING_LINKS = new BooleanSetting("revanced_sanitize_sharing_links", TRUE, true);
+
+    public static final BooleanSetting NOHARAM_ENABLED = new BooleanSetting("revanced_noharam_enabled", TRUE);
+    public static final StringSetting NOHARAM_MODE = new StringSetting("revanced_noharam_mode", "isolate", false);
+    public static final StringSetting NOHARAM_SENSITIVITY = new StringSetting("revanced_noharam_sensitivity", "high", false);
+    public static final BooleanSetting NOHARAM_FAIL_SAFE = new BooleanSetting("revanced_noharam_fail_safe", TRUE, parent(NOHARAM_ENABLED));
+    public static final BooleanSetting NOHARAM_PRELOAD_SHORTS = new BooleanSetting("revanced_noharam_preload_shorts", TRUE, parent(NOHARAM_ENABLED));
 }

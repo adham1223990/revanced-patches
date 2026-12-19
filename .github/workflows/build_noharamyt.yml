@@ -1,0 +1,64 @@
+name: Build NoHaramYT ReVanced APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      youtube_apk_url:
+        description: "Optional direct YouTube 20.05.46 APK URL (leave blank for auto-download)"
+        required: false
+        default: ""
+  push:
+    branches: [dev, main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "zulu"
+          java-version: "17"
+          cache: "gradle"
+
+      - name: Generate NoHaramYT Icon
+        run: |
+          pip install --quiet pillow
+          python3 scripts/generate_noharam_icon.py
+
+      - name: Build Custom RVX Patches (.rvp)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew :patches:build --no-daemon
+
+      - name: Download RVX CLI & Stock YouTube 20.05.46
+        run: |
+          curl -sSL -o revanced-cli.jar "https://github.com/inotia00/revanced-cli/releases/download/v5.0.2/revanced-cli-5.0.2-all.jar"
+          if [ -n "${{ github.event.inputs.youtube_apk_url }}" ]; then
+            curl -sSL -o youtube.apk "${{ github.event.inputs.youtube_apk_url }}"
+          else
+            APKEEP_URL=$(curl -s https://api.github.com/repos/EFForg/apkeep/releases/latest | grep -o 'https://[^"]*apkeep-x86_64-unknown-linux-gnu' | head -n 1)
+            curl -sSL -o apkeep "$APKEEP_URL" && chmod +x apkeep
+            ./apkeep -a com.google.android.youtube@20.05.46 -d apk-pure .
+            if ls *.xapk >/dev/null 2>&1; then
+              APKED_URL=$(curl -s https://api.github.com/repos/REAndroid/APKEditor/releases/latest | grep -o 'https://[^"]*APKEditor-[^"]*\.jar' | head -n 1)
+              curl -sSL -o APKEditor.jar "$APKED_URL"
+              java -jar APKEditor.jar m -i *.xapk -o youtube.apk
+            else
+              mv com.google.android.youtube*.apk youtube.apk
+            fi
+          fi
+          ls -lh youtube.apk
+
+      - name: Patch YouTube into NoHaramYT
+        run: |
+          RVP=$(ls patches/build/libs/patches-*.rvp | head -n 1)
+          java -jar revanced-cli.jar patch -p "$RVP" --out NoHaramYT-ReVanced.apk youtube.apk
+          ls -lh NoHaramYT-ReVanced.apk
+
+      - name: Upload NoHaramYT APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NoHaramYT-ReVanced-APK
+          path: NoHaramYT-ReVanced.apk

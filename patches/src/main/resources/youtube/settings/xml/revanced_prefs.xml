@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android" xmlns:yt="http://schemas.android.com/apk/res-auto">
+    <PreferenceScreen android:title="@string/revanced_noharam_title" android:key="revanced_preference_screen_noharam">
+        <SwitchPreference android:title="@string/revanced_noharam_enabled_title" android:key="revanced_noharam_enabled" android:summaryOn="@string/revanced_noharam_enabled_summary_on" android:summaryOff="@string/revanced_noharam_enabled_summary_off" />
+        <app.revanced.extension.shared.settings.preference.CustomDialogListPreference android:entries="@array/revanced_noharam_mode_entries" android:title="@string/revanced_noharam_mode_title" android:key="revanced_noharam_mode" android:entryValues="@array/revanced_noharam_mode_values" />
+        <app.revanced.extension.shared.settings.preference.CustomDialogListPreference android:entries="@array/revanced_noharam_sensitivity_entries" android:title="@string/revanced_noharam_sensitivity_title" android:key="revanced_noharam_sensitivity" android:entryValues="@array/revanced_noharam_sensitivity_values" />
+        <SwitchPreference android:title="@string/revanced_noharam_fail_safe_title" android:key="revanced_noharam_fail_safe" android:summaryOn="@string/revanced_noharam_fail_safe_summary_on" android:summaryOff="@string/revanced_noharam_fail_safe_summary_off" />
+        <SwitchPreference android:title="@string/revanced_noharam_preload_shorts_title" android:key="revanced_noharam_preload_shorts" android:summaryOn="@string/revanced_noharam_preload_shorts_summary_on" android:summaryOff="@string/revanced_noharam_preload_shorts_summary_off" />
+    </PreferenceScreen>
+
 
     <!-- PREFERENCE_SCREEN: ADS
     <PreferenceScreen android:title="@string/revanced_preference_screen_ads_title" android:key="revanced_preference_screen_ads">

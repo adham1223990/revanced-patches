@@ -2759,5 +2759,18 @@ Click 'Open' to read the article."</string>
     <string name="revanced_patches_excluded">Excluded</string>
     <string name="revanced_patches_included">Included</string>
     <string name="revanced_theme_default">Stock</string>
+    <string name="revanced_icon_noharam">NoHaramYT</string>
+    <string name="revanced_noharam_title">No Haram Settings</string>
+    <string name="revanced_noharam_enabled_title">Enable No Haram Protection</string>
+    <string name="revanced_noharam_enabled_summary_on">Audio is isolated locally before playback</string>
+    <string name="revanced_noharam_enabled_summary_off">No Haram audio protection is disabled</string>
+    <string name="revanced_noharam_mode_title">Music Handling Mode</string>
+    <string name="revanced_noharam_sensitivity_title">Music Detection Sensitivity</string>
+    <string name="revanced_noharam_fail_safe_title">Strict Fail-Safe</string>
+    <string name="revanced_noharam_fail_safe_summary_on">Keep original audio muted if isolation fails</string>
+    <string name="revanced_noharam_fail_safe_summary_off">Allow fallback if isolation fails</string>
+    <string name="revanced_noharam_preload_shorts_title">Zero-Wait Shorts Preload (4-5)</string>
+    <string name="revanced_noharam_preload_shorts_summary_on">Pre-isolate upcoming Shorts in background</string>
+    <string name="revanced_noharam_preload_shorts_summary_off">Isolate Shorts only when opened</string>
 </resources>
 
