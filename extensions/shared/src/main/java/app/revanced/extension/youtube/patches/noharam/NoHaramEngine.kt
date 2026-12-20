@@ -264,7 +264,7 @@ object NoHaramEngine {
             }
 
             val startPosMs = VideoInformation.getVideoTime()
-            if (startPosMs > 1500L && !shortIds.contains(videoId)) ex.seekTo(startPosMs * 1000L, MediaExtractor.SEEK_CLOSEST_SYNC)
+            if (startPosMs > 1500L && !shortIds.contains(videoId)) ex.seekTo(startPosMs * 1000L, MediaExtractor.SEEK_TO_CLOSEST_SYNC)
 
             val info = MediaCodec.BufferInfo()
             var inDone = false; var outDone = false; var chunkNum = 0
@@ -273,7 +273,7 @@ object NoHaramEngine {
             while (!outDone && sessionToken.get() == myToken) {
                 val seekTo = pendingSeekMs.getAndSet(-1L)
                 if (seekTo >= 0L) {
-                    ex.seekTo(seekTo * 1000L, MediaExtractor.SEEK_CLOSEST_SYNC)
+                    ex.seekTo(seekTo * 1000L, MediaExtractor.SEEK_TO_CLOSEST_SYNC)
                     codec.flush(); fe.reset(); lList.clear(); rList.clear(); inDone = false; outDone = false
                     try { track.pause(); track.flush(); if (isYouTubePlaying) track.play() } catch (_: Exception) {}
                 }
@@ -363,7 +363,7 @@ object NoHaramEngine {
 
                 // Loop Shorts seamlessly
                 if (outDone && shortIds.contains(videoId) && sessionToken.get() == myToken) {
-                    ex.seekTo(0L, MediaExtractor.SEEK_CLOSEST_SYNC)
+                    ex.seekTo(0L, MediaExtractor.SEEK_TO_CLOSEST_SYNC)
                     codec.flush(); fe.reset(); inDone = false; outDone = false
                 }
             }
