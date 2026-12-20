@@ -24,26 +24,14 @@ jobs:
         run: |
           pip install --quiet pillow
           python3 scripts/generate_noharam_icon.py
-      - name: Bundle ONNX Runtime ARM64 & AI Vocal Separation Model
+      - name: Bundle ONNX Runtime ARM64 & FastEnhancer Lite (151KB)
         run: |
           mkdir -p patches/src/main/resources/youtube/noharam/jniLibs/arm64-v8a patches/src/main/resources/youtube/noharam/assets
-          curl -sSL -o ort.aar "https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.19.2/onnxruntime-android-1.19.2.aar"
+          curl -fsSL -o ort.aar "https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.19.2/onnxruntime-android-1.19.2.aar"
           unzip -j -o ort.aar "jni/arm64-v8a/*.so" -d patches/src/main/resources/youtube/noharam/jniLibs/arm64-v8a/
-          MODEL="patches/src/main/resources/youtube/noharam/assets/noharam_vocals.onnx"
-          curl -sSL -o "$MODEL" "https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/UVR_MDXNET_3_9662.onnx"
-          python3 - << 'PY'
-          import hashlib, json, urllib.request
-          h = hashlib.md5(open("patches/src/main/resources/youtube/noharam/assets/noharam_vocals.onnx", "rb").read()).hexdigest()
-          n_fft, dim_f, dim_t, hop, comp = 6144, 2048, 256, 1024, 1.035
-          try:
-              data = json.loads(urllib.request.urlopen("https://raw.githubusercontent.com/TRvlvr/application_data/main/mdx_model_data/model_data.json", timeout=15).read().decode())
-              if h in data:
-                  m = data[h]
-                  n_fft, dim_f, dim_t, comp = int(m.get("mdx_n_fft_scale_set", n_fft)), int(m.get("mdx_dim_f_set", dim_f)), 1 << int(m.get("mdx_dim_t_set", 8)), float(m.get("compensate", comp))
-          except Exception as e:
-              print("Metadata fallback:", e)
-          open("patches/src/main/resources/youtube/noharam/assets/noharam_model_config.txt", "w").write(f"n_fft={n_fft}\nhop={hop}\ndim_f={dim_f}\ndim_t={dim_t}\ncompensate={comp}\n")
-          PY
+          curl -fsSL -o patches/src/main/resources/youtube/noharam/assets/noharam_fe.onnx "https://raw.githubusercontent.com/mohamedsadiqaguenaou/NoMusic/main/wasm/models/fastenhancer_t.onnx"
+          ls -lh patches/src/main/resources/youtube/noharam/assets/noharam_fe.onnx
+          test $(wc -c < patches/src/main/resources/youtube/noharam/assets/noharam_fe.onnx) -gt 100000
       - name: Build Custom RVX Patches (.rvp)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
