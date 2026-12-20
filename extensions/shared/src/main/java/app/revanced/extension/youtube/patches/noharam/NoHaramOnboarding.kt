@@ -62,6 +62,7 @@ internal object NoHaramOnboarding {
         try {
             val intent = Intent().apply {
                 setClassName(activity.packageName, "com.google.android.libraries.social.licenses.LicenseMenuActivity")
+                data = android.net.Uri.parse("revanced_settings_intent")
                 putExtra("dataString", "revanced_settings_intent")
             }
             activity.startActivity(intent)

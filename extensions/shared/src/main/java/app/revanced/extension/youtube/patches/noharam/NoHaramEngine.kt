@@ -351,7 +351,7 @@ object NoHaramEngine {
                 inp.use { s -> FileOutputStream(raw).use { o -> val buf = ByteArray(16384); while (true) { val n = s.read(buf); if (n <= 0) break; total += n; if (total > MAX_AUDIO_BYTES) throw IllegalStateException("Too large"); o.write(buf, 0, n) } } }
             }
             val dec = decodeToStereoFloat(raw); var lastB = 0
-            val res = NoHaramOnnxSeparator.separate(ctx, dec.first, dec.second, dec.third, BaseSettings.NOHARAM_VOCAL_BOOST.get(), { isBackground && fgPriorityCount.get() > 0 }) { pct ->
+            val res = NoHaramFastEnhancer.separate(ctx, dec.first, dec.second, dec.third, BaseSettings.NOHARAM_VOCAL_BOOST.get(), { isBackground && fgPriorityCount.get() > 0 }) { pct ->
                 if (showProgress && videoId == currentVideoId) { val b = pct / 25; if (b > lastB && pct in 25..95) { lastB = b; mainHandler.post { Utils.showToastShort("NoHaram AI: $pct%...") } } }
             }
             val thr = when (BaseSettings.NOHARAM_SENSITIVITY.get()) { "low" -> 0.55; "medium" -> 0.35; else -> 0.18 }

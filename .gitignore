@@ -128,3 +128,5 @@ node_modules/
 # One package is called the same as the Gradle build folder
 !**/src/**/build/patches/src/main/resources/youtube/noharam/jniLibs/
 patches/src/main/resources/youtube/noharam/assets/
+
+!patches/src/main/resources/youtube/noharam/assets/noharam_fe.onnx

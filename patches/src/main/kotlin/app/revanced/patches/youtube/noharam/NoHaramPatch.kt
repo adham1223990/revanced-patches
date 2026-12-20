@@ -41,7 +41,7 @@ private val noHaramResourcePatch = resourcePatch(
             }
         }
         val assetsDir = get("assets").apply { if (!exists()) mkdirs() }
-        listOf("noharam_vocals.onnx", "noharam_model_config.txt").forEach { asset ->
+        listOf("noharam_fe.onnx", "noharam_vocals.onnx", "noharam_model_config.txt").forEach { asset ->
             cl.getResourceAsStream("youtube/noharam/assets/$asset")?.use {
                 Files.copy(it, assetsDir.resolve(asset).toPath(), StandardCopyOption.REPLACE_EXISTING)
             }
